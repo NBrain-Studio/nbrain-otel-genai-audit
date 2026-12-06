@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nbrain-otel-genai-audit"
+version = "1.0.0"
+description = "OpenTelemetry GenAI (gen_ai.*) span builder with in-process MENA PII/PHI redaction (Saudi ID/IBAN, UAE Emirates ID, Egypt National ID/IBAN) & tamper-evident SHA-256 hash-chained audit ledger by NBrain"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Eng. Nadeem Mohamed Badr El-Din", email = "support@nbra.in"}]
+
+[tool.setuptools.packages.find]
+include = ["nbrain_otel_genai*"]

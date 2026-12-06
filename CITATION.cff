@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "NBrain OpenTelemetry GenAI Audit: MENA PII/PHI In-Process Redaction & SHA-256 Hash-Chained Agent Telemetry"
+version: 1.0.0
+date-released: "2026-12-06"
+url: "https://github.com/NBrain-Studio/nbrain-otel-genai-audit"
+license: MIT
+authors:
+  - family-names: "Badr El-Din"
+    given-names: "Nadeem Mohamed"
+    orcid: "https://orcid.org/0009-0005-5836-2631"
+    website: "https://nadeembadr.com/about/"
+    affiliation: "NBrain (nbra.in)"
