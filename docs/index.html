@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBrain OpenTelemetry GenAI MENA PII Scrubber &amp; SHA-256 Audit Chain Lab — Eng. Nadeem Mohamed Badr El-Din</title>
+  <meta name="citation_title" content="Zero-Trust Kubernetes Admission Control (Sigstore SLSA v1.0 &amp; Kyverno) and Hash-Chained OpenTelemetry GenAI Auditing for Sovereign Clouds">
+  <meta name="citation_author" content="Badr El-Din, Nadeem Mohamed">
+  <meta name="citation_author_institution" content="NBrain (nbra.in)">
+  <meta name="citation_author_orcid" content="0009-0005-5836-2631">
+  <meta name="citation_publication_date" content="2026/12/06">
+  <meta name="citation_technical_report_number" content="NBRAIN-TR-2026-06">
+  <meta name="citation_pdf_url" content="https://nbrain-studio.github.io/nbrain-otel-genai-audit/papers/nbrain_zero_trust_kyverno_otel_genai_2026.pdf">
+  <style>
+    :root { --bg: hsl(224 32% 7%); --card: hsl(222 28% 12%); --border: hsl(215 24% 22%); --accent: hsl(199 89% 48%); --txt: hsl(210 40% 96%); --muted: hsl(215 18% 70%); }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--txt); padding: 28px 16px; line-height: 1.6; }
+    main { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 90px; background: hsl(224 30% 9%); color: var(--txt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: 'JetBrains Mono', monospace; margin-bottom: 12px; }
+    button, .btn { background: var(--accent); color: hsl(224 35% 6%); border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    pre { background: hsl(224 30% 9%); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="panel">
+      <div style="color:var(--muted);font-size:13px">Technical Report NBRAIN-TR-2026-06 • SAMA CSF &amp; HIPAA Agent Telemetry Lab</div>
+      <h1 style="margin:8px 0">OpenTelemetry GenAI MENA PII Scrubber &amp; SHA-256 Hash-Chain Playground</h1>
+      <p>Engineered by <a href="https://nadeembadr.com/about/">Eng. Nadeem Mohamed Badr El-Din</a> (ORCID <code>0009-0005-5836-2631</code>) at <a href="https://nbra.in">NBrain (nbra.in)</a>.</p>
+      <p><a class="btn" href="papers/nbrain_zero_trust_kyverno_otel_genai_2026.pdf">Download Full LaTeX Technical Report (PDF)</a></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Test In-Browser PII Scrubbing &amp; Span Sealing</h2>
+      <textarea id="raw">Wire SAR 15000 to SA0380000000608010167519 for Saudi ID 1000000008, UAE ID 784-1995-1234567-1 and Egypt NID 29901011234567</textarea>
+      <button onclick="scrubAndSeal()">Redact MENA PII &amp; Seal OpenTelemetry Span</button>
+      <pre id="out"></pre>
+    </div>
+  </main>
+  <script>
+    async function scrubAndSeal() {
+      let txt = document.getElementById('raw').value;
+      txt = txt.replace(/\bSA\d{2}[A-Z0-9]{20}\b/g, '[REDACTED_SAUDI_IBAN]')
+               .replace(/\b784-\d{4}-\d{7}-\d\b/g, '[REDACTED_UAE_EMIRATES_ID]')
+               .replace(/\b[23]\d{13}\b/g, '[REDACTED_EGYPT_NAT_ID]')
+               .replace(/\b[12]\d{9}\b/g, '[REDACTED_SAUDI_ID_IQAMA]');
+      const span = { "gen_ai.system": "nbrain-agent", "gen_ai.prompt.redacted": txt, "prev_sha256": "0".repeat(64) };
+      const rawBytes = new TextEncoder().encode(JSON.stringify(span));
+      const hashBuf = await crypto.subtle.digest('SHA-256', rawBytes);
+      span.entry_sha256 = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+      document.getElementById('out').textContent = JSON.stringify(span, null, 2);
+    }
+    scrubAndSeal();
+  </script>
+</body>
+</html>
